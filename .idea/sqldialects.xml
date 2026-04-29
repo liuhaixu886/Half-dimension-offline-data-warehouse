@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/前端埋点/ods_log.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/商品体系/ods_sku_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/商品体系/ods_spu_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/地址字典/ods_base_dic.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/地址字典/ods_base_province.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/地址字典/ods_base_region.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/平台属性/ods_base_attr_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/平台属性/ods_base_attr_value.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/平台属性/ods_sku_attr_value.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_cart_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_comment_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_favor_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_user_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_category1.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_category2.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_category3.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_trademark.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_detail.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_refund_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_status_log.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_payment_info.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_refund_payment.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/B-DIM公共维度层/商品维度.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/B-DIM公共维度层/地区维度.sql" dialect="SparkSQL" />
+  </component>
+</project>

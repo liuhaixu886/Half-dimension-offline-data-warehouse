@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/前端埋点/ods_log.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/商品体系/ods_sku_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/商品体系/ods_spu_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/地址字典/ods_base_dic.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/地址字典/ods_base_province.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/地址字典/ods_base_region.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/平台属性/ods_base_attr_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/平台属性/ods_base_attr_value.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/平台属性/ods_sku_attr_value.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_cart_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_comment_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_favor_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/用户交互/ods_user_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_category1.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_category2.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_category3.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/类目品牌/ods_base_trademark.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_detail.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_refund_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_order_status_log.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_payment_info.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/A-ODS原始数据层/订单支付/ods_refund_payment.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/B-DIM公共维度层/商品维度.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/Data-processing/B-DIM公共维度层/地区维度.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+  </component>
+</project>
