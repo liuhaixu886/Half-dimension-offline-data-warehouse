@@ -59,6 +59,7 @@
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/流量看板/ads_traffic_stats_by_channel.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户看板/ads_user_action_convert.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户看板/ads_user_stats.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/FineBi设计/验证数据.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/数据导出Mysql/Mysql建库建表.sql" dialect="MySQL" />
   </component>
 </project>

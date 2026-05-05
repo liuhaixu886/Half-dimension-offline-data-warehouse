@@ -59,6 +59,7 @@
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/流量看板/ads_traffic_stats_by_channel.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户看板/ads_user_action_convert.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户看板/ads_user_stats.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
+    <file url="file://$PROJECT_DIR$/FineBi设计/验证数据.sql" value="d5cfe6a7-4b32-4d43-bddf-da65290b9416" />
     <file url="file://$PROJECT_DIR$/数据导出Mysql/Mysql建库建表.sql" value="99e8d281-ec58-4d7b-ba45-0a9c1bc40ded" />
   </component>
 </project>
