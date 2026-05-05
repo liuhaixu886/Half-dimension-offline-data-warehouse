@@ -29,3 +29,5 @@ LOCATION 'hdfs://node101:8020/datas/demo/Half-dimension-offline/hdo_ods/ods_user
 
 LOAD DATA INPATH '/datas/gmall/user_info/!{to_date}/'
     OVERWRITE INTO TABLE hdo_ods.ods_user_info PARTITION (dt = '${to_date}');
+
+SELECT * FROM hdo_ods.ods_user_info;

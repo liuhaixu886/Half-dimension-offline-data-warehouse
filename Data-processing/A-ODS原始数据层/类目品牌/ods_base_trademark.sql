@@ -20,4 +20,4 @@ LOAD DATA INPATH '/datas/gmall/base_trademark/!{to_date}/'
     OVERWRITE INTO TABLE hdo_ods.ods_base_trademark PARTITION (dt = '${to_date}');
 
 
-SELECT * FROM hdo_ods.ods_base_trademark WHERE dt = '2026-04-20';
+SELECT * FROM hdo_ods.ods_base_trademark;
