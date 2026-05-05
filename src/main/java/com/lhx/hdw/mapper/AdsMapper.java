@@ -21,4 +21,12 @@ public interface AdsMapper {
     List<UserActionConvert> selectUserActionConvert(@Param("startDate") String startDate, @Param("endDate") String endDate);
 
     List<TrafficStatsByChannel> selectTrafficStatsByChannel(@Param("startDate") String startDate, @Param("endDate") String endDate);
+
+    List<ProfileDistribution> selectProfileDistribution(@Param("dt") String dt);
+
+    UserProfileDetail selectUserProfileDetail(@Param("userId") Long userId, @Param("dt") String dt);
+
+    List<UserProfileDetail> selectUserProfileList(@Param("dt") String dt);
+
+    List<UserRecommend> selectUserRecommend(@Param("userId") Long userId, @Param("dt") String dt);
 }

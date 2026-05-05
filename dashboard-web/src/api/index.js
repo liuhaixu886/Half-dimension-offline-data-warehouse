@@ -29,4 +29,17 @@ export const getUserConvert = (startDate, endDate) =>
 export const getTrafficByChannel = (startDate, endDate) =>
   api.get('/traffic/channel', { params: { startDate, endDate } })
 
+// 用户画像
+export const getProfileDistribution = (dt = '2026-04-26') =>
+  api.get('/profile/distribution', { params: { dt } })
+
+export const getUserProfileDetail = (userId, dt = '2026-04-26') =>
+  api.get('/profile/detail', { params: { userId, dt } })
+
+export const getUserProfileList = (dt = '2026-04-26') =>
+  api.get('/profile/list', { params: { dt } })
+
+export const getUserRecommend = (userId, dt = '2026-04-26') =>
+  api.get('/profile/recommend', { params: { userId, dt } })
+
 export default api

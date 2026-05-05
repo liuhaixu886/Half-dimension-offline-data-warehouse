@@ -34,4 +34,23 @@
         SELECT * FROM ads_traffic_stats_by_channel WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY uv_count DESC
     </select>
 
+    <select id="selectProfileDistribution" resultType="com.lhx.hdw.entity.ProfileDistribution">
+        SELECT dt, tag_category, tag_value, user_count, user_ratio
+        FROM ads_user_profile_distribution WHERE dt = #{dt}
+        ORDER BY tag_category, user_count DESC
+    </select>
+
+    <select id="selectUserProfileDetail" resultType="com.lhx.hdw.entity.UserProfileDetail">
+        SELECT * FROM ads_user_profile_detail WHERE user_id = #{userId} AND dt = #{dt}
+    </select>
+
+    <select id="selectUserProfileList" resultType="com.lhx.hdw.entity.UserProfileDetail">
+        SELECT * FROM ads_user_profile_detail WHERE dt = #{dt} ORDER BY user_id LIMIT 200
+    </select>
+
+    <select id="selectUserRecommend" resultType="com.lhx.hdw.entity.UserRecommend">
+        SELECT * FROM ads_user_recommend WHERE user_id = #{userId} AND dt = #{dt}
+        ORDER BY recommend_rank
+    </select>
+
 </mapper>

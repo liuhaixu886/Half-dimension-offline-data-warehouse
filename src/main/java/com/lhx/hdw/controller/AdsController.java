@@ -80,4 +80,36 @@ public class AdsController {
         result.put("data", adsMapper.selectTrafficStatsByChannel(startDate, endDate));
         return result;
     }
+
+    @GetMapping("/profile/distribution")
+    public Map<String, Object> getProfileDistribution(@RequestParam(defaultValue = "2026-04-26") String dt) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectProfileDistribution(dt));
+        return result;
+    }
+
+    @GetMapping("/profile/detail")
+    public Map<String, Object> getUserProfileDetail(@RequestParam Long userId, @RequestParam(defaultValue = "2026-04-26") String dt) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectUserProfileDetail(userId, dt));
+        return result;
+    }
+
+    @GetMapping("/profile/list")
+    public Map<String, Object> getUserProfileList(@RequestParam(defaultValue = "2026-04-26") String dt) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectUserProfileList(dt));
+        return result;
+    }
+
+    @GetMapping("/profile/recommend")
+    public Map<String, Object> getUserRecommend(@RequestParam Long userId, @RequestParam(defaultValue = "2026-04-26") String dt) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectUserRecommend(userId, dt));
+        return result;
+    }
 }

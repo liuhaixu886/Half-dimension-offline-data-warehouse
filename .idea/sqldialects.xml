@@ -51,12 +51,19 @@
     <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/交易域/dws_trade_user_payment_1d.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/流量域/dws_traffic_session_page_view_1d.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/用户域/dws_user_user_register_1d.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/用户画像域/dws_user_behavior_1d.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/用户画像域/dws_user_profile_1d.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/用户画像域/dws_user_recommend_1d.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/D-DWS数据汇总层/用户画像域/dws_user_sku_score_1d.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/交易看板/ads_trade_stats.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/交易看板/ads_trade_stats_by_province.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/商品看板/ads_sku_cart_favor_top.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/商品看板/ads_trade_stats_by_cate.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/商品看板/ads_trade_stats_by_tm.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/流量看板/ads_traffic_stats_by_channel.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户画像看板/ads_user_profile_detail.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户画像看板/ads_user_profile_distribution.sql" dialect="SparkSQL" />
+    <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户画像看板/ads_user_recommend.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户看板/ads_user_action_convert.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/Data-processing/E-ADS数据应用层/用户看板/ads_user_stats.sql" dialect="SparkSQL" />
     <file url="file://$PROJECT_DIR$/FineBi设计/验证数据.sql" dialect="SparkSQL" />

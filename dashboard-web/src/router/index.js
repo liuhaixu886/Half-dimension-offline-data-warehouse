@@ -36,6 +36,18 @@ const routes = [
         name: 'Map',
         component: () => import('@/views/MapView.vue'),
         meta: { title: '地理分布', icon: 'MapLocation' }
+      },
+      {
+        path: '/profile',
+        name: 'Profile',
+        component: () => import('@/views/ProfileView.vue'),
+        meta: { title: '用户画像', icon: 'Avatar' }
+      },
+      {
+        path: '/profile/:userId',
+        name: 'ProfileDetail',
+        component: () => import('@/views/UserProfileDetail.vue'),
+        meta: { title: '用户画像详情', icon: 'Avatar', hidden: true }
       }
     ]
   }

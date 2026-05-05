@@ -108,6 +108,24 @@ export_ads "ads_user_action_convert" \
 export_ads "ads_traffic_stats_by_channel" \
     "dt,ch,uv_count,new_uv_count,session_count,page_count,during_time_sum,avg_page_per_session,avg_during_per_session,bounce_count,bounce_rate"
 
+# ============================================================
+# 9. 用户画像看板 - 群体画像分布统计
+# ============================================================
+export_ads "ads_user_profile_distribution" \
+    "dt,tag_category,tag_value,user_count,user_ratio"
+
+# ============================================================
+# 10. 用户画像看板 - 单用户画像明细
+# ============================================================
+export_ads "ads_user_profile_detail" \
+    "dt,user_id,nick_name,gender_name,age,age_range,user_level,register_days,activity_level,browse_depth,behavior_type,active_time_slot,purchase_time_slot,weekend_preference,price_preference,purchase_frequency_level,cart_to_buy_level,avg_order_amount,total_order_amount,rfm_level,lifecycle_stage,churn_risk,conversion_stage,top1_category,top2_category,top3_category,top1_brand,top2_brand,top3_brand,top_search_keywords,category_diversity,comment_tendency,interaction_level,refund_tendency"
+
+# ============================================================
+# 11. 用户画像看板 - 用户推荐结果
+# ============================================================
+export_ads "ads_user_recommend" \
+    "dt,user_id,recommend_rank,sku_id,sku_name,tm_name,category1_name,category3_name,price,recommend_score,recommend_strategy,recommend_reason"
+
 
 echo ""
 echo "=========================================="

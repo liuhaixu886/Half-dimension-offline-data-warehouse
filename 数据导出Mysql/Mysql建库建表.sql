@@ -174,3 +174,87 @@ CREATE TABLE ads_traffic_stats_by_channel
     bounce_rate              DECIMAL(16,4)   NOT NULL  DEFAULT 0  COMMENT '跳出率',
     PRIMARY KEY (dt, ch)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='ADS 渠道流量统计(FineBI流量看板)';
+
+
+-- ============================================================
+-- 9. 用户画像看板 - 群体画像分布统计
+-- 对应 Hive: hdo_ads.ads_user_profile_distribution
+-- ============================================================
+DROP TABLE IF EXISTS ads_user_profile_distribution;
+CREATE TABLE ads_user_profile_distribution
+(
+    dt                       DATE            NOT NULL  COMMENT '统计日期',
+    tag_category             VARCHAR(50)     NOT NULL  COMMENT '标签类别',
+    tag_value                VARCHAR(100)    NOT NULL  COMMENT '标签值',
+    user_count               BIGINT          NOT NULL  DEFAULT 0  COMMENT '用户数',
+    user_ratio               DECIMAL(10,4)   NOT NULL  DEFAULT 0  COMMENT '用户占比',
+    PRIMARY KEY (dt, tag_category, tag_value)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='ADS 用户群体画像分布统计(前端饼图/柱状图)';
+
+
+-- ============================================================
+-- 10. 用户画像看板 - 单用户画像明细
+-- 对应 Hive: hdo_ads.ads_user_profile_detail
+-- ============================================================
+DROP TABLE IF EXISTS ads_user_profile_detail;
+CREATE TABLE ads_user_profile_detail
+(
+    dt                       DATE            NOT NULL  COMMENT '画像日期',
+    user_id                  BIGINT          NOT NULL  COMMENT '用户id',
+    nick_name                VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '用户昵称',
+    gender_name              VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '性别',
+    age                      INT             NOT NULL  DEFAULT 0   COMMENT '年龄',
+    age_range                VARCHAR(50)     NOT NULL  DEFAULT ''  COMMENT '年龄段',
+    user_level               VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '用户等级',
+    register_days            INT             NOT NULL  DEFAULT 0   COMMENT '注册天数',
+    activity_level           VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '活跃度',
+    browse_depth             VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '浏览深度',
+    behavior_type            VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '行为偏好类型',
+    active_time_slot         VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '活跃时段',
+    purchase_time_slot       VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '购买时段',
+    weekend_preference       VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '周末偏好',
+    price_preference         VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '价格偏好',
+    purchase_frequency_level VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '购买频率',
+    cart_to_buy_level        VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '加购转化等级',
+    avg_order_amount         DECIMAL(16,2)   NOT NULL  DEFAULT 0   COMMENT '客单价',
+    total_order_amount       DECIMAL(16,2)   NOT NULL  DEFAULT 0   COMMENT '累计消费',
+    rfm_level                VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT 'RFM分层',
+    lifecycle_stage          VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '生命周期',
+    churn_risk               VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '流失风险',
+    conversion_stage         VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '转化阶段',
+    top1_category            VARCHAR(200)    NOT NULL  DEFAULT '-' COMMENT '偏好品类TOP1',
+    top2_category            VARCHAR(200)    NOT NULL  DEFAULT '-' COMMENT '偏好品类TOP2',
+    top3_category            VARCHAR(200)    NOT NULL  DEFAULT '-' COMMENT '偏好品类TOP3',
+    top1_brand               VARCHAR(200)    NOT NULL  DEFAULT '-' COMMENT '偏好品牌TOP1',
+    top2_brand               VARCHAR(200)    NOT NULL  DEFAULT '-' COMMENT '偏好品牌TOP2',
+    top3_brand               VARCHAR(200)    NOT NULL  DEFAULT '-' COMMENT '偏好品牌TOP3',
+    top_search_keywords      VARCHAR(500)    NOT NULL  DEFAULT '-' COMMENT '高频搜索词',
+    category_diversity       VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '品类多样性',
+    comment_tendency         VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '评价倾向',
+    interaction_level        VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '互动等级',
+    refund_tendency          VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '退款倾向',
+    PRIMARY KEY (dt, user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='ADS 单用户画像明细(前端虚拟用户+标签环绕)';
+
+
+-- ============================================================
+-- 11. 用户画像看板 - 用户推荐结果
+-- 对应 Hive: hdo_ads.ads_user_recommend
+-- ============================================================
+DROP TABLE IF EXISTS ads_user_recommend;
+CREATE TABLE ads_user_recommend
+(
+    dt                       DATE            NOT NULL  COMMENT '推荐日期',
+    user_id                  BIGINT          NOT NULL  COMMENT '用户id',
+    recommend_rank           INT             NOT NULL  DEFAULT 0  COMMENT '推荐排名',
+    sku_id                   BIGINT          NOT NULL  COMMENT '商品id',
+    sku_name                 VARCHAR(500)    NOT NULL  DEFAULT ''  COMMENT '商品名称',
+    tm_name                  VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '品牌名称',
+    category1_name           VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '一级品类',
+    category3_name           VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '三级品类',
+    price                    DECIMAL(16,2)   NOT NULL  DEFAULT 0   COMMENT '商品价格',
+    recommend_score          DECIMAL(16,4)   NOT NULL  DEFAULT 0   COMMENT '推荐分数',
+    recommend_strategy       VARCHAR(50)     NOT NULL  DEFAULT ''  COMMENT '推荐策略',
+    recommend_reason         VARCHAR(500)    NOT NULL  DEFAULT ''  COMMENT '推荐理由',
+    PRIMARY KEY (dt, user_id, recommend_rank)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='ADS 用户推荐结果(前端推荐列表)';

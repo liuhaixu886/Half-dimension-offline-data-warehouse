@@ -66,7 +66,8 @@ const menuItems = [
   { path: '/product', title: '商品分析', icon: 'ShoppingBag' },
   { path: '/user', title: '用户洞察', icon: 'User' },
   { path: '/traffic', title: '流量监控', icon: 'Monitor' },
-  { path: '/map', title: '地理分布', icon: 'MapLocation' }
+  { path: '/map', title: '地理分布', icon: 'MapLocation' },
+  { path: '/profile', title: '用户画像', icon: 'Avatar' }
 ]
 
 const currentTitle = computed(() => {
