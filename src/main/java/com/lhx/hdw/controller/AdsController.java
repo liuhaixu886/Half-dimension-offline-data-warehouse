@@ -1,0 +1,83 @@
+package com.lhx.hdw.controller;
+
+import com.lhx.hdw.entity.*;
+import com.lhx.hdw.mapper.AdsMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+@CrossOrigin(origins = "*")
+public class AdsController {
+
+    @Autowired
+    private AdsMapper adsMapper;
+
+    @GetMapping("/trade/stats")
+    public Map<String, Object> getTradeStats(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectTradeStats(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/trade/province")
+    public Map<String, Object> getTradeByProvince(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectTradeStatsByProvince(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/product/trademark")
+    public Map<String, Object> getTradeByTm(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectTradeStatsByTm(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/product/category")
+    public Map<String, Object> getTradeByCate(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectTradeStatsByCate(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/product/sku-top")
+    public Map<String, Object> getSkuTop(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectSkuCartFavorTop(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/user/stats")
+    public Map<String, Object> getUserStats(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectUserStats(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/user/convert")
+    public Map<String, Object> getUserConvert(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectUserActionConvert(startDate, endDate));
+        return result;
+    }
+
+    @GetMapping("/traffic/channel")
+    public Map<String, Object> getTrafficByChannel(@RequestParam String startDate, @RequestParam String endDate) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectTrafficStatsByChannel(startDate, endDate));
+        return result;
+    }
+}

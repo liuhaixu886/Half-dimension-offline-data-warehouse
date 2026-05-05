@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lhx.hdw.mapper.AdsMapper">
+
+    <select id="selectTradeStats" resultType="com.lhx.hdw.entity.TradeStats">
+        SELECT * FROM ads_trade_stats WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY dt
+    </select>
+
+    <select id="selectTradeStatsByProvince" resultType="com.lhx.hdw.entity.TradeStatsByProvince">
+        SELECT * FROM ads_trade_stats_by_province WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY order_total_amount DESC
+    </select>
+
+    <select id="selectTradeStatsByTm" resultType="com.lhx.hdw.entity.TradeStatsByTm">
+        SELECT * FROM ads_trade_stats_by_tm WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY order_total_amount DESC
+    </select>
+
+    <select id="selectTradeStatsByCate" resultType="com.lhx.hdw.entity.TradeStatsByCate">
+        SELECT * FROM ads_trade_stats_by_cate WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY order_total_amount DESC
+    </select>
+
+    <select id="selectSkuCartFavorTop" resultType="com.lhx.hdw.entity.SkuCartFavorTop">
+        SELECT * FROM ads_sku_cart_favor_top WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY cart_add_count DESC
+    </select>
+
+    <select id="selectUserStats" resultType="com.lhx.hdw.entity.UserStats">
+        SELECT * FROM ads_user_stats WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY dt
+    </select>
+
+    <select id="selectUserActionConvert" resultType="com.lhx.hdw.entity.UserActionConvert">
+        SELECT * FROM ads_user_action_convert WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY dt
+    </select>
+
+    <select id="selectTrafficStatsByChannel" resultType="com.lhx.hdw.entity.TrafficStatsByChannel">
+        SELECT * FROM ads_traffic_stats_by_channel WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY uv_count DESC
+    </select>
+
+</mapper>
