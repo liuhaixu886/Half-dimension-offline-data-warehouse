@@ -19,4 +19,5 @@ public class SkuCartFavorTop {
     private Long commentCount;
     private Long goodCommentCount;
     private BigDecimal goodCommentRate;
+    private BigDecimal price;
 }

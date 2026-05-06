@@ -3,6 +3,7 @@ package com.lhx.hdw.mapper;
 import com.lhx.hdw.entity.*;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
+import java.util.Map;
 
 public interface AdsMapper {
 
@@ -29,4 +30,12 @@ public interface AdsMapper {
     List<UserProfileDetail> selectUserProfileList(@Param("dt") String dt);
 
     List<UserRecommend> selectUserRecommend(@Param("userId") Long userId, @Param("dt") String dt);
+
+    // 用户账号登录
+    UserAccount selectUserByLoginName(@Param("loginName") String loginName);
+
+    UserAccount selectUserById(@Param("userId") Long userId);
+
+    // 用户购买历史
+    List<Map<String, Object>> selectUserOrderHistory(@Param("userId") Long userId);
 }

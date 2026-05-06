@@ -72,7 +72,10 @@ const menuItems = [
 
 const currentTitle = computed(() => {
   const item = menuItems.find(m => m.path === route.path)
-  return item ? item.title : '数据看板'
+  if (item) return item.title
+  if (route.path.startsWith('/map/province/')) return '省份看板'
+  if (route.path.startsWith('/profile/')) return '用户画像详情'
+  return '数据看板'
 })
 
 const dateRange = ref(['2026-04-20', '2026-04-26'])

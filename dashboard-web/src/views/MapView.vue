@@ -19,7 +19,7 @@
     <div class="map-main-row">
       <div class="chart-card map-card">
         <div ref="mapChartRef" style="height: 100%; width: 100%"></div>
-        <div class="map-tip" v-if="!currentProvince">点击省份可下钻查看详情</div>
+        <div class="map-tip" v-if="!currentProvince">点击省份查看详情看板</div>
         <div class="map-tip" v-else>
           <el-button type="primary" size="small" @click="backToChina" plain>
             <el-icon><Back /></el-icon> 返回全国
@@ -58,9 +58,12 @@
 
 <script setup>
 import { ref, onMounted, watch, nextTick } from 'vue'
+import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import { getTradeByProvince } from '@/api'
 import { Back } from '@element-plus/icons-vue'
+
+const router = useRouter()
 
 const props = defineProps({ dateRange: Array })
 
@@ -212,11 +215,11 @@ const renderChinaMap = async () => {
     }]
   })
 
-  // 点击下钻
+  // 点击省份跳转省份看板
   mapChart.off('click')
   mapChart.on('click', (params) => {
     if (params.name) {
-      drillDown(params.name)
+      router.push(`/map/province/${encodeURIComponent(params.name)}`)
     }
   })
 }

@@ -38,5 +38,13 @@ FROM hdo_dws.dws_trade_province_order_1d
 WHERE dt BETWEEN '2026-04-20' AND '2026-04-26';
 
 
-SELECT * FROM hdo_ads.ads_trade_stats_by_province;
+SELECT province_id,
+       province_name,
+       sum(order_count),
+       sum(order_user_count),
+       sum(order_total_amount)
+    FROM hdo_ads.ads_trade_stats_by_province
+    WHERE dt = '2026-04-25'
+    GROUP BY province_id,province_name
+;
 

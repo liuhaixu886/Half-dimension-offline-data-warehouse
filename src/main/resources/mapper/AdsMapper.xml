@@ -19,7 +19,11 @@
     </select>
 
     <select id="selectSkuCartFavorTop" resultType="com.lhx.hdw.entity.SkuCartFavorTop">
-        SELECT * FROM ads_sku_cart_favor_top WHERE dt BETWEEN #{startDate} AND #{endDate} ORDER BY cart_add_count DESC
+        SELECT a.*, s.price
+        FROM ads_sku_cart_favor_top a
+        LEFT JOIN gmall.sku_info s ON a.sku_id = s.id
+        WHERE a.dt BETWEEN #{startDate} AND #{endDate}
+        ORDER BY a.cart_add_count DESC
     </select>
 
     <select id="selectUserStats" resultType="com.lhx.hdw.entity.UserStats">
@@ -51,6 +55,31 @@
     <select id="selectUserRecommend" resultType="com.lhx.hdw.entity.UserRecommend">
         SELECT * FROM ads_user_recommend WHERE user_id = #{userId} AND dt = #{dt}
         ORDER BY recommend_rank
+    </select>
+
+    <select id="selectUserByLoginName" resultType="com.lhx.hdw.entity.UserAccount">
+        SELECT * FROM user_account_info WHERE login_name = #{loginName} LIMIT 1
+    </select>
+
+    <select id="selectUserById" resultType="com.lhx.hdw.entity.UserAccount">
+        SELECT * FROM user_account_info WHERE user_id = #{userId}
+    </select>
+
+    <select id="selectUserOrderHistory" resultType="java.util.HashMap">
+        SELECT
+            od.id AS detail_id,
+            od.order_id,
+            od.sku_id,
+            od.sku_name,
+            od.order_price,
+            od.sku_num,
+            od.create_time,
+            oi.order_status,
+            oi.total_amount AS order_total_amount
+        FROM gmall.order_detail od
+        JOIN gmall.order_info oi ON od.order_id = oi.id
+        WHERE oi.user_id = #{userId}
+        ORDER BY od.create_time DESC
     </select>
 
 </mapper>

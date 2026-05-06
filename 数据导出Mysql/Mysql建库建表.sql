@@ -241,6 +241,51 @@ CREATE TABLE ads_user_profile_detail
 -- 11. 用户画像看板 - 用户推荐结果
 -- 对应 Hive: hdo_ads.ads_user_recommend
 -- ============================================================
+-- ============================================================
+-- 12. 用户账号信息表
+-- 来源: Hive ODS层 hdo_ods.ods_user_info (最新分区全量)
+-- 用途: 存储用户基础账号信息，供前端展示和关联查询
+-- ============================================================
+DROP TABLE IF EXISTS user_account_info;
+CREATE TABLE user_account_info
+(
+    user_id                  BIGINT          NOT NULL  COMMENT '用户id',
+    login_name               VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '用户名称(登录名)',
+    nick_name                VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '用户昵称',
+    passwd                   VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '用户密码',
+    name                     VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '用户姓名',
+    phone_num                VARCHAR(50)     NOT NULL  DEFAULT ''  COMMENT '手机号',
+    email                    VARCHAR(200)    NOT NULL  DEFAULT ''  COMMENT '邮箱',
+    head_img                 VARCHAR(500)    NOT NULL  DEFAULT ''  COMMENT '头像地址',
+    user_level               VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '用户级别',
+    birthday                 VARCHAR(20)     NOT NULL  DEFAULT ''  COMMENT '用户生日',
+    gender                   VARCHAR(10)     NOT NULL  DEFAULT ''  COMMENT '性别(M男,F女)',
+    create_time              DATETIME                  DEFAULT NULL  COMMENT '注册时间',
+    operate_time             DATETIME                  DEFAULT NULL  COMMENT '最后修改时间',
+    status                   VARCHAR(10)     NOT NULL  DEFAULT ''  COMMENT '状态',
+    PRIMARY KEY (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户账号信息表(来源ODS user_info)';
+
+-- 从业务库 gmall.user_info 直接导入数据
+INSERT INTO user_account_info (user_id, login_name, nick_name, passwd, name, phone_num, email, head_img, user_level, birthday, gender, create_time, operate_time, status)
+SELECT
+    id,
+    IFNULL(login_name, ''),
+    IFNULL(nick_name, ''),
+    IFNULL(passwd, ''),
+    IFNULL(name, ''),
+    IFNULL(phone_num, ''),
+    IFNULL(email, ''),
+    IFNULL(head_img, ''),
+    IFNULL(user_level, ''),
+    IFNULL(CAST(birthday AS CHAR), ''),
+    IFNULL(gender, ''),
+    create_time,
+    operate_time,
+    IFNULL(status, '')
+FROM gmall.user_info;
+
+
 DROP TABLE IF EXISTS ads_user_recommend;
 CREATE TABLE ads_user_recommend
 (

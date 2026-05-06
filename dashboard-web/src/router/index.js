@@ -38,6 +38,12 @@ const routes = [
         meta: { title: '地理分布', icon: 'MapLocation' }
       },
       {
+        path: '/map/province/:name',
+        name: 'Province',
+        component: () => import('@/views/ProvinceView.vue'),
+        meta: { title: '省份看板', icon: 'MapLocation', hidden: true }
+      },
+      {
         path: '/profile',
         name: 'Profile',
         component: () => import('@/views/ProfileView.vue'),

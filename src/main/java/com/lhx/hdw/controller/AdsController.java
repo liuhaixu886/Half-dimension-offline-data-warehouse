@@ -112,4 +112,44 @@ public class AdsController {
         result.put("data", adsMapper.selectUserRecommend(userId, dt));
         return result;
     }
+
+    // ========== 用户账号登录 ==========
+    @PostMapping("/mall/login")
+    public Map<String, Object> login(@RequestBody Map<String, String> body) {
+        Map<String, Object> result = new HashMap<>();
+        String loginName = body.get("loginName");
+        UserAccount user = adsMapper.selectUserByLoginName(loginName);
+        if (user == null) {
+            result.put("code", 401);
+            result.put("msg", "用户不存在");
+        } else {
+            // 密码为空时直接登录成功
+            result.put("code", 200);
+            result.put("msg", "登录成功");
+            result.put("data", user);
+        }
+        return result;
+    }
+
+    @GetMapping("/mall/userinfo")
+    public Map<String, Object> getUserInfo(@RequestParam Long userId) {
+        Map<String, Object> result = new HashMap<>();
+        UserAccount user = adsMapper.selectUserById(userId);
+        if (user != null) {
+            result.put("code", 200);
+            result.put("data", user);
+        } else {
+            result.put("code", 404);
+            result.put("msg", "用户不存在");
+        }
+        return result;
+    }
+
+    @GetMapping("/mall/order-history")
+    public Map<String, Object> getOrderHistory(@RequestParam Long userId) {
+        Map<String, Object> result = new HashMap<>();
+        result.put("code", 200);
+        result.put("data", adsMapper.selectUserOrderHistory(userId));
+        return result;
+    }
 }
